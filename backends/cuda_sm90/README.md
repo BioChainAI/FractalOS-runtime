@@ -1,0 +1,4 @@
+# CUDA Hopper SM90 adapter — specification, NOT hardware implementation
+Use 64-bit SHD-CCP tiles as global-memory source. Group contiguous tiles into structure-of-arrays buffers. TMA performs multidimensional asynchronous staging to shared memory. DSMEM allows collaborating blocks inside a thread-block cluster to exchange partial tiles/transform outputs. Use `cluster.sync()` and synchronization primitives with correct lifetime; never assume DSMEM is global GPU shared memory.
+
+Stages: host authenticated ingress -> pinned/pageable staging -> device tiling -> (TMA load + barrier) -> exact/FP geometric kernels -> DSMEM reduction within cluster -> global merge -> host-verified results. Capability-check SM90; CPU fallback. Benchmark and validate independent of production scheduler. Form 1 exact arithmetic may need carry/overflow guards. No implied TMA speedup for 8-byte items without batching.

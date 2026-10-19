@@ -1,0 +1,1 @@
+CPU is the mandatory correctness reference: x86_64/i686, ARM64/ARMv7, RISC-V RV64/RV32. Use SHD-CCP 64-bit words even in 32-bit mode with 2×u32 halves. Backends may use AVX2/AVX512/NEON/RVV only after bit-identical test vectors. IPC and MMU are OS tasks; model/geometry offloads are unprivileged services.
