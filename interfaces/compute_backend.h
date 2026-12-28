@@ -12,7 +12,8 @@ typedef struct {
 /* One SHDCCP-EINSTEIN-2 tile (SHD-CCP-core spec/shdccp_einstein_v2.json), big-endian on the wire.
  * hi bits: form_id 28-31, cycle_step 25-27, wheel_unit 22-24, structure 20-21, gate 12-19,
  * step_index 8-11, stream_slot 4-7, scale 0-3. lo: the 32-bit core. So form_id = hi >> 28,
- * the first hex digit of the word (SHD-CCP decision D1). */
+ * the first hex digit of the word (SHD-CCP decision D1). This is layout 1 of the twelve in
+ * SHD-CCP's default_layouts.json; all twelve have the Form ID in this place. */
 typedef struct { uint32_t hi, lo; } biochain_tile64;
 typedef struct {
  uint32_t op_id; /* e.g. fold_xor, exact_tqf, geometry_project */
